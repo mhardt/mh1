@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeamPlaner – Termine & To-dos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Mehrpersonen-Planung</p>
+          <h1 id="page-title">TeamPlaner</h1>
+          <p class="hero__text">
+            Plane Termine und Aufgaben für mehrere Personen, filtere nach Zuständigkeit
+            und behalte offene To-dos im Blick – direkt im Browser gespeichert.
+          </p>
+        </div>
+        <div class="hero__stats" aria-label="Zusammenfassung">
+          <div>
+            <strong id="stat-open-todos">0</strong>
+            <span>offene To-dos</span>
+          </div>
+          <div>
+            <strong id="stat-upcoming-events">0</strong>
+            <span>kommende Termine</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Personen verwalten">
+        <form id="person-form" class="inline-form">
+          <label for="person-name">Person hinzufügen</label>
+          <div class="input-row">
+            <input id="person-name" name="personName" type="text" placeholder="z. B. Alex" autocomplete="off" required />
+            <button type="submit">Hinzufügen</button>
+          </div>
+        </form>
+        <div class="filter-group">
+          <label for="person-filter">Anzeigen für</label>
+          <select id="person-filter" name="personFilter"></select>
+        </div>
+      </section>
+
+      <section class="people-card" aria-labelledby="people-title">
+        <div class="section-heading">
+          <h2 id="people-title">Personen</h2>
+          <span id="people-count" class="badge">0 Personen</span>
+        </div>
+        <div id="people-list" class="people-list" aria-live="polite"></div>
+      </section>
+
+      <div class="planner-grid">
+        <section class="panel" aria-labelledby="event-form-title">
+          <div class="section-heading">
+            <h2 id="event-form-title">Termin eintragen</h2>
+          </div>
+          <form id="event-form" class="stacked-form">
+            <label>
+              Titel
+              <input name="title" type="text" placeholder="z. B. Projektmeeting" required />
+            </label>
+            <label>
+              Datum
+              <input name="date" type="date" required />
+            </label>
+            <div class="two-columns">
+              <label>
+                Start
+                <input name="time" type="time" required />
+              </label>
+              <label>
+                Dauer
+                <input name="duration" type="text" placeholder="45 Min." />
+              </label>
+            </div>
+            <label>
+              Personen
+              <select name="people" multiple required aria-describedby="people-help"></select>
+              <small id="people-help">Mehrfachauswahl: Strg/Cmd gedrückt halten.</small>
+            </label>
+            <label>
+              Notizen
+              <textarea name="notes" rows="3" placeholder="Ort, Link oder Agenda"></textarea>
+            </label>
+            <button type="submit">Termin speichern</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="todo-form-title">
+          <div class="section-heading">
+            <h2 id="todo-form-title">To-do erstellen</h2>
+          </div>
+          <form id="todo-form" class="stacked-form">
+            <label>
+              Aufgabe
+              <input name="title" type="text" placeholder="z. B. Protokoll versenden" required />
+            </label>
+            <label>
+              Fällig am
+              <input name="dueDate" type="date" required />
+            </label>
+            <label>
+              Zuständig
+              <select name="assignee" required></select>
+            </label>
+            <label>
+              Priorität
+              <select name="priority">
+                <option value="Hoch">Hoch</option>
+                <option value="Mittel" selected>Mittel</option>
+                <option value="Niedrig">Niedrig</option>
+              </select>
+            </label>
+            <button type="submit">To-do speichern</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="planner-grid planner-grid--wide">
+        <article class="panel list-panel" aria-labelledby="events-title">
+          <div class="section-heading">
+            <h2 id="events-title">Termine</h2>
+            <span id="events-count" class="badge">0</span>
+          </div>
+          <div id="events-list" class="item-list" aria-live="polite"></div>
+        </article>
+
+        <article class="panel list-panel" aria-labelledby="todos-title">
+          <div class="section-heading">
+            <h2 id="todos-title">To-do-Liste</h2>
+            <span id="todos-count" class="badge">0</span>
+          </div>
+          <div id="todos-list" class="item-list" aria-live="polite"></div>
+        </article>
+      </section>
+    </main>
+
+    <template id="empty-state-template">
+      <div class="empty-state">Noch keine Einträge vorhanden.</div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
